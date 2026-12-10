@@ -1,0 +1,39 @@
+
+name: Build Enji tvOS IPA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install Bern
+        run: |
+          cargo install --locked --force \
+            --git https://github.com/AimesSoft/Bern.git \
+            --rev 918251115036615d0a7c048f7c9eacc9849d1a3c \
+            bern-cli
+
+      - name: Build tvOS
+        run: bern build --target tvos --release
+
+      - name: Package IPA
+        run: |
+          bern package
+          mkdir -p dist
+          find . -type f -name '*.ipa' \
+            -not -path './.git/*' \
+            -exec cp -v {} dist/ \;
+          test -n "$(find dist -name '*.ipa' -print -quit)"
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Enji-tvOS-IPA
+          path: dist/*.ipa
+          if-no-files-found: error
