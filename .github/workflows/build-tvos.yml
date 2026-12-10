@@ -6,7 +6,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-15-intel
+    runs-on: macos-26-intel
 
     steps:
       - name: Checkout source
@@ -18,6 +18,17 @@ jobs:
             --git https://github.com/AimesSoft/Bern.git \
             --rev 918251115036615d0a7c048f7c9eacc9849d1a3c \
             bern-cli
+            
+      - name: Check Xcode and tvOS SDK
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks
+          SDK_VERSION=$(xcrun --sdk appletvos --show-sdk-version)
+          echo "tvOS SDK: $SDK_VERSION"
+          if [ "$(echo "$SDK_VERSION" | awk -F. '{print $1}')" -lt 26 ]; then
+            echo "Error: tvOS SDK 26.0 or newer is required."
+            exit 1
+          fi     
 
       - name: Build tvOS
         run: bern build --target tvos --release
