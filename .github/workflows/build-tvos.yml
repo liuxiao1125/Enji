@@ -28,7 +28,11 @@ jobs:
           if [ "$(echo "$SDK_VERSION" | awk -F. '{print $1}')" -lt 26 ]; then
             echo "Error: tvOS SDK 26.0 or newer is required."
             exit 1
-          fi     
+          fi 
+          
+      - name: Install Rust tvOS target
+        run: |
+          rustup target add x86_64-apple-tvos    
 
       - name: Build tvOS
         run: bern build --target tvos --release
