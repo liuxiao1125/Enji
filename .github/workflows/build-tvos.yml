@@ -21,6 +21,7 @@ jobs:
       - name: Install Rust targets
         run: |
           rustup target add aarch64-apple-tvos-sim
+          rustup target add aarch64-apple-tvos
           rustup target add wasm32-unknown-unknown     
 
       - name: Check Xcode and tvOS SDK
