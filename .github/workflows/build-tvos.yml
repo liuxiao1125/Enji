@@ -6,7 +6,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-26-intel
+    runs-on: macos-26
 
     steps:
       - name: Checkout source
@@ -30,9 +30,7 @@ jobs:
             exit 1
           fi 
           
-      - name: Install Rust tvOS target
-        run: |
-          rustup target add x86_64-apple-tvos    
+    
 
       - name: Build tvOS
         run: bern build --target tvos --release
