@@ -17,6 +17,10 @@ jobs:
             --git https://github.com/AimesSoft/Bern.git \
             --rev 918251115036615d0a7c048f7c9eacc9849d1a3c \
             bern-cli
+            
+      - name: Install Rust tvOS simulator target
+        run: |
+          rustup target add aarch64-apple-tvos-sim      
 
       - name: Check Xcode and tvOS SDK
         run: |
