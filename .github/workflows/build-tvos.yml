@@ -18,9 +18,10 @@ jobs:
             --rev 918251115036615d0a7c048f7c9eacc9849d1a3c \
             bern-cli
             
-      - name: Install Rust tvOS simulator target
+      - name: Install Rust targets
         run: |
-          rustup target add aarch64-apple-tvos-sim      
+          rustup target add aarch64-apple-tvos-sim
+          rustup target add wasm32-unknown-unknown     
 
       - name: Check Xcode and tvOS SDK
         run: |
